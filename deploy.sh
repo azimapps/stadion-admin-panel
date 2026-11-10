@@ -35,12 +35,14 @@ SCP=(scp -o BatchMode=yes -o ConnectTimeout=15)
 say() { printf '\n\033[1;36m=== %s\033[0m\n' "$*"; }
 die() { printf '\n\033[0;31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
 
-# The names that resolve to this box (asked of a public resolver, not a cache); the rest are
-# reported. Only these go on the certificate; a later run adds the others once they point here.
+# The names that resolve to this box, asked of the zone's own nameserver (as Let's Encrypt does),
+# not a resolver that may still hold the old record for an hour; the rest are reported. Only
+# these go on the certificate; a later run adds the others once they point here.
 names_here() {
-    local n ip
+    local n ip ns
+    ns=$(dig +short NS stadion24.uz @1.1.1.1 | head -1)
     for n in "$@"; do
-        ip=$(dig +short A "$n" @1.1.1.1 | tail -1)
+        ip=$(dig +norecurse +short A "$n" @"${ns:-1.1.1.1}" | tail -1)
         if [[ "$ip" == "$SERVER_IP" ]]; then printf '%s ' "$n"
         else echo "  ! $n -> ${ip:-nothing} (needs an A record: $SERVER_IP)" >&2; fi
     done
