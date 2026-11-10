@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // A self-contained server (.next/standalone) for our own box; see ../deploy.sh
+  output: "standalone",
   experimental: {
     optimizePackageImports: ["lucide-react", "@radix-ui/react-icons"],
   },

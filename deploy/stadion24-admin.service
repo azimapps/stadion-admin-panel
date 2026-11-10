@@ -1,0 +1,23 @@
+[Unit]
+Description=Stadion24 admin panel (Next.js, admin.stadion24.uz)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stadion24
+WorkingDirectory=/opt/stadion24-admin/current
+Environment=NODE_ENV=production
+Environment=PORT=8160
+Environment=HOSTNAME=127.0.0.1
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/stadion24-admin
+
+[Install]
+WantedBy=multi-user.target
