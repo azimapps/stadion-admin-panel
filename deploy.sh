@@ -20,7 +20,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SERVER_IP=147.93.179.153
+SERVER_IP=77.216.242.207
 SERVER=root@$SERVER_IP
 DOMAIN=admin.stadion24.uz
 NAMES="$DOMAIN"
